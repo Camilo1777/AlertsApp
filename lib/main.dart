@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
 
@@ -9,35 +8,17 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'Sonidos Chistosos',
       theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: const MyHomePage(title: 'Sonidos Chistosos'),
     );
   }
 }
-
-
 
 class MyHomePage extends StatefulWidget {
   final String title;
@@ -50,12 +31,13 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   final AudioPlayer _audioPlayer = AudioPlayer();
 
-  // Lista de sonidos de emergencia (debes agregar los archivos en assets/audio/)
-  final List<Map<String, String>> feidSongs = [
-    {'label': 'LUNA', 'file': 'luna_feid.mp3'},
-    {'label': 'PORFA', 'file': 'porfa_feid.mp3'},
-    {'label': 'BRICKELL', 'file': 'brickell_feid.mp3'},
-    {'label': 'SI TÚ SUPIERAS', 'file': 'si_tu_supieras_feid.mp3'},
+  // Lista de sonidos chistosos comunes (debes agregar los archivos en assets/audio/)
+  final List<Map<String, dynamic>> funnySounds = [
+    {'label': 'PEDO GRACIOSO', 'file': 'pedo.mp3', 'icon': Icons.air, 'color': Colors.brown},
+    {'label': 'RISA LOCA', 'file': 'risa_loca.mp3', 'icon': Icons.mood, 'color': Colors.green},
+    {'label': 'GRITO CABRA', 'file': 'grito_cabra.mp3', 'icon': Icons.pets, 'color': Colors.orange},
+    {'label': 'RISA DE BEBÉ', 'file': 'risa_bebe.mp3', 'icon': Icons.child_care, 'color': Colors.red},
+    
   ];
 
   void _playSound(String fileName) async {
@@ -67,36 +49,65 @@ class _MyHomePageState extends State<MyHomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.deepPurple,
-        title: Text('Feid Player 🎵', style: TextStyle(color: Colors.white)),
+        backgroundColor: Colors.green.shade600,
+        title: Text('😂 Sonidos Chistosos 🎪', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Text(
-              '¡Escucha las mejores canciones de Feid!',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.deepPurple),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 32),
-            ...feidSongs.map((song) => Padding(
-              padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 20.0),
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  minimumSize: const Size(280, 70),
-                  textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                  backgroundColor: Colors.deepPurple,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
-                  elevation: 5,
-                ),
-                icon: const Icon(Icons.music_note, size: 28),
-                label: Text(song['label']!),
-                onPressed: () => _playSound(song['file']!),
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Colors.lime.shade100,
+              Colors.yellow.shade50,
+              Colors.white,
+            ],
+          ),
+        ),
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Text(
+                '🤣 ¡Toca y ríete! 🤣',
+                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Colors.green),
+                textAlign: TextAlign.center,
               ),
-            )),
-          ],
+              const SizedBox(height: 40),
+              ...funnySounds.map((sound) => Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 20.0),
+                child: ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size(280, 75),
+                    textStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    backgroundColor: sound['color'],
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                    elevation: 8,
+                    shadowColor: sound['color'].withOpacity(0.5),
+                  ),
+                  icon: Icon(sound['icon'], size: 32),
+                  label: Text(sound['label']!),
+                  onPressed: () => _playSound(sound['file']!),
+                ),
+              )),
+              const SizedBox(height: 30),
+              Container(
+                padding: const EdgeInsets.all(16),
+                margin: const EdgeInsets.symmetric(horizontal: 30),
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(0.9),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: Colors.green.shade300, width: 2),
+                ),
+                child: const Text(
+                  '😜 ¡Diversión garantizada! 😜',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.green),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
